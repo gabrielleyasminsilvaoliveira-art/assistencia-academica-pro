@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Assistência Acadêmica PRO</title>
+<style>
+body {
+  font-family: Arial;
+  background: #222;
+  color: white;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+#container {
+  width: 500px;
+}
+#chat {
+  background: #333;
+  padding: 15px;
+  height: 400px;
+  overflow-y: auto;
+  border-radius: 8px;
+}
+.user { color: #62afff; margin: 6px 0; }
+.bot { color: #32d96c; margin: 6px 0; }
+button {
+  padding: 10px;
+  margin: 3px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+#input { width: 330px; padding: 10px; margin-top: 10px; }
+#typing { font-style: italic; margin-top: 3px; color: #aaa; display:none; }
+.dark { background: #111; color: white; }
+.light { background: #fafafa; color: black; }
+</style>
+</head>
+<body>
+<div id="container">
+<h2>Assistência Acadêmica PRO</h2>
+<div id="chat"></div>
+<div id="typing">Assistência está digitando...</div>
+<input id="input" placeholder="Digite aqui...">
+<button onclick="send()">Enviar</button>
+<button onclick="clearChat()">Limpar</button>
+<button onclick="toggle()">Tema</button>
+
+<script>
+let nome = null;
+let esperandoNome = true;
+
+function bot(msg){
+  document.getElementById("typing").style.display = "block";
+  setTimeout(()=>{
+    document.getElementById("typing").style.display = "none";
+    document.getElementById("chat").innerHTML += "<div class='bot'><b>Assistência:</b> " + msg + "</div>";
+  }, 600);
+}
+
+function user(msg){
+  document.getElementById("chat").innerHTML += "<div class='user'><b>Você:</b> " + msg + "</div>";
+}
+
+bot("Olá! Antes de começarmos, qual é o seu nome?");
+
+function menu(){
+  bot("Prazer, " + nome + "! Selecione uma opção:");
+  bot("<button onclick='acao(1)'>Acessar Portal</button> <button onclick='acao(2)'>Prazos</button> <button onclick='acao(3)'>Tutor</button> <button onclick='acao(4)'>Problemas</button> <button onclick='acao(5)'>Provas</button> <button onclick='acao(6)'>Humano</button> <button onclick='acao(7)'>Sair</button>");
+}
+
+function acao(c){
+  if(c==1) bot("Acesse https://portal.iphac.edu.br e faça login com CPF.");
+  if(c==2) bot("Confira prazos no calendário da disciplina.");
+  if(c==3) bot("Use o chat da plataforma ou o e-mail da tutoria.");
+  if(c==4) bot("Limpe cache, mude navegador ou tente outro dispositivo.");
+  if(c==5) bot("Provas liberadas conforme calendário do portal.");
+  if(c==6) bot("Encaminhando para um humano...");
+  if(c==7) bot("Até logo, " + nome + "!");
+}
+
+function send(){
+  var msg = document.getElementById("input").value;
+  user(msg);
+  document.getElementById("input").value = "";
+
+  if(esperandoNome){
+    nome = msg;
+    esperandoNome = false;
+    menu();
+    return;
+  }
+
+  msg = msg.toLowerCase();
+
+  if(msg.includes("senha")) bot("Recupere sua senha clicando em 'Esqueci minha senha'.");
+  else if(msg.includes("prova")) bot("Consulte datas no calendário.");
+  else if(msg.includes("prazo") || msg.includes("atraso")) bot("Prazos estão nas atividades.");
+  else bot("Não reconheci. Clique em um botão acima!");
+}
+
+function clearChat(){
+  document.getElementById("chat").innerHTML = "";
+  bot("Chat limpo! Como posso ajudar, " + nome + "?");
+}
+
+function toggle(){
+  let body = document.body;
+  if(body.classList.contains("dark")){
+    body.classList.remove("dark");
+    body.classList.add("light");
+  } else {
+    body.classList.remove("light");
+    body.classList.add("dark");
+  }
+}
+</script>
+</div>
+</body>
+</html>
